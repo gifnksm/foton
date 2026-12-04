@@ -26,6 +26,12 @@
 
   "packageRules": [
     {
+      "description": "Group Windows crate updates",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["windows", "windows-*"],
+      "groupName": "windows-rs"
+    },
+    {
       "description": "Skip minimum release age checks for GitHub runners because the datasource does not provide release timestamps",
       "matchDatasources": ["github-runners"],
       "minimumReleaseAge": null
