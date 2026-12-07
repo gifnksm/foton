@@ -203,26 +203,26 @@ url = "https://github.com/rust-secure-code/cargo-auditable/releases/download/v0.
 url_api = "https://api.github.com/repos/rust-secure-code/cargo-auditable/releases/assets/791353105"
 
 [[tools."github:taiki-e/cargo-hack"]]
-version = "0.6.46"
+version = "0.6.47"
 backend = "github:taiki-e/cargo-hack"
-specifiers = ["v0.6.46"]
+specifiers = ["v0.6.47"]
 
 [tools."github:taiki-e/cargo-hack"."platforms.linux-x64"]
-checksum = "sha256:ff1b9441986e494d32ce46a7c5a25af1cda3a18da2cde306b2f96dd0e7055b28"
-url = "https://github.com/taiki-e/cargo-hack/releases/download/v0.6.46/cargo-hack-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/taiki-e/cargo-hack/releases/assets/698520256"
+checksum = "sha256:945daf11612057cb33e855aaabc1ff45a7096e2f25789fe8cea1f50c5881855f"
+url = "https://github.com/taiki-e/cargo-hack/releases/download/v0.6.47/cargo-hack-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/taiki-e/cargo-hack/releases/assets/828730411"
 provenance = "github-attestations"
 
 [tools."github:taiki-e/cargo-hack"."platforms.windows-arm64"]
-checksum = "sha256:2c74a35f4ddf6420c3b72fd53107972785785f79856ea1bae2f175a148a9af68"
-url = "https://github.com/taiki-e/cargo-hack/releases/download/v0.6.46/cargo-hack-aarch64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/taiki-e/cargo-hack/releases/assets/698522792"
+checksum = "sha256:08f5154cc104b4257e9418684d1e13b96e0ac7b57426733ed242fcfdbc6b9dd8"
+url = "https://github.com/taiki-e/cargo-hack/releases/download/v0.6.47/cargo-hack-aarch64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/taiki-e/cargo-hack/releases/assets/828734516"
 provenance = "github-attestations"
 
 [tools."github:taiki-e/cargo-hack"."platforms.windows-x64"]
-checksum = "sha256:c647159f27352aa1a28c3383a937802c71dbda048a15a628e086c7bad4b57fa0"
-url = "https://github.com/taiki-e/cargo-hack/releases/download/v0.6.46/cargo-hack-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/taiki-e/cargo-hack/releases/assets/698522469"
+checksum = "sha256:38396753e3c196a253b08a10e8ad2bc1e398a064195d4a23467a010061ee04f4"
+url = "https://github.com/taiki-e/cargo-hack/releases/download/v0.6.47/cargo-hack-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/taiki-e/cargo-hack/releases/assets/828733587"
 provenance = "github-attestations"
 
 [[tools.jactionlint]]
