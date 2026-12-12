@@ -1,8 +1,8 @@
 use std::{fmt::Display, panic::Location, process::Command, time::Instant};
 
 use cargo_metadata::camino::Utf8Path;
-use chrono::Utc;
 use color_eyre::eyre::{self, WrapErr as _};
+use jiff::Timestamp;
 
 use crate::{report::ExecResult, util::fs as fs_util};
 
@@ -34,7 +34,7 @@ where
     let stderr_file =
         fs_util::create_file(format_args!("{} stderr", PrettyId(cmd, &id)), &stderr_path)?;
 
-    let timestamp = Utc::now();
+    let timestamp = Timestamp::now();
     let start_time = Instant::now();
 
     let status = cmd
