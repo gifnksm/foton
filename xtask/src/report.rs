@@ -13,8 +13,8 @@ use std::{
 };
 
 use cargo_metadata::camino::{Utf8Path, Utf8PathBuf};
-use chrono::{DateTime, Utc};
 use color_eyre::eyre::{self, WrapErr as _, ensure};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 
 use crate::{
@@ -24,7 +24,7 @@ use crate::{
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 pub(crate) struct RunId {
-    timestamp: DateTime<Utc>,
+    timestamp: Timestamp,
     pid: u32,
 }
 
@@ -33,7 +33,7 @@ impl Display for RunId {
         write!(
             f,
             "{}-{}",
-            self.timestamp.format("%Y%m%d-%H%M%S-%3f"),
+            self.timestamp.strftime("%Y%m%d-%H%M%S-%3f"),
             self.pid,
         )
     }
@@ -42,7 +42,7 @@ impl Display for RunId {
 impl RunId {
     pub(crate) fn new() -> Self {
         Self {
-            timestamp: Utc::now(),
+            timestamp: Timestamp::now(),
             pid: process::id(),
         }
     }
@@ -86,7 +86,7 @@ impl From<&eyre::Result<()>> for RunOutcome {
 
 #[derive(Debug, Deserialize, Serialize)]
 pub(crate) struct ExecResult {
-    pub(crate) timestamp: DateTime<Utc>,
+    pub(crate) timestamp: Timestamp,
     pub(crate) duration: Duration,
     pub(crate) caller: String,
     pub(crate) program: String,
