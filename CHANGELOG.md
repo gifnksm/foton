@@ -10,6 +10,73 @@ and this project adheres to
 
 ## [Unreleased] - ReleaseDate
 
+### Security
+
+* Update `libz-sys` from 1.1.30 to 1.1.33. The build script in
+  [RUSTSEC-2026-0418] could expose environment variables in build output on
+  Unix. It skipped the affected compiler probe when targeting Windows, so builds
+  of foton v0.1.4 were unaffected. The heap overflow in [RUSTSEC-2026-0544]
+  required nonblocking gzip writes through zlib's `gz*` APIs. foton used zlib
+  through libgit2 for Git object compression and decompression, which uses the
+  deflate and inflate APIs.
+* Update `quinn-proto` from 0.11.16 to 0.11.19 and `quinn-udp` from 0.5.15 to
+  0.5.16 to address QUIC denial-of-service issues ([RUSTSEC-2026-0338],
+  [RUSTSEC-2026-0339], [RUSTSEC-2026-0340], [RUSTSEC-2026-0341],
+  [RUSTSEC-2026-0342], [RUSTSEC-2026-0523], [RUSTSEC-2026-0524], and
+  [RUSTSEC-2026-0538]). The dependencies appeared in the v0.1.4 lockfile through
+  reqwest's optional HTTP/3 support. foton left HTTP/3 disabled, so neither
+  crate was built into the Windows releases.
+* Update `serde_json` from 1.0.154 to 1.0.157. The three issues did not affect
+  the foton v0.1.4 CLI.
+
+  * [RUSTSEC-2026-0649] concerns converting a JSON map into a `RawValue` without
+    validating the resulting JSON. foton read the database envelope's `RawValue`
+    directly from the local JSON file.
+  * [RUSTSEC-2026-0650] concerns a stack overflow when deserializing crafted
+    input into `serde_json::Value` with `raw_value` enabled. foton enabled
+    `raw_value` and deserialized the database payload into a typed schema with
+    no `Value` fields.
+  * [RUSTSEC-2026-0659] concerns invalid UTF-8 in errors when deserializing maps
+    with boolean keys. The database maps used package names and versions as
+    keys.
+* Update `url` from 2.5.8 to 2.5.9 to address a stack overflow when calling
+  `Url::origin()` on nested `blob:` URLs ([RUSTSEC-2026-0592]). The v0.1.4
+  manifest, registry, and download paths did not call the affected API.
+* Update `rustix` from 1.1.5 to 1.1.6 to address unsound handling of zero-length
+  extended-attribute buffers ([RUSTSEC-2026-0486]). The dependency came from
+  tempfile's Unix support and was absent from the v0.1.4 Windows builds.
+* Replace yanked versions in `Cargo.lock` to clear audit warnings.
+
+  * Update `chacha20` from 0.10.1 to 0.10.2. The [upstream SSE2 fix] had no
+    runtime impact on foton v0.1.4 because the dependency was absent from the
+    Windows builds.
+  * Update `pin-project-lite` from 0.2.17 to 0.2.19, which fixes
+    [macro validation bugs]. The dependency was used in v0.1.4's async stack. No
+    affected macro usage was identified in the Windows builds.
+  * Update `serde`, `serde_core`, and `serde_derive` from 1.0.229 to 1.0.230.
+    The yanked versions had [incorrect minimum Rust version metadata] for
+    toolchains older than 1.71. foton v0.1.4 already required Rust 1.96 or
+    later.
+
+[RUSTSEC-2026-0338]: https://rustsec.org/advisories/RUSTSEC-2026-0338.html
+[RUSTSEC-2026-0339]: https://rustsec.org/advisories/RUSTSEC-2026-0339.html
+[RUSTSEC-2026-0340]: https://rustsec.org/advisories/RUSTSEC-2026-0340.html
+[RUSTSEC-2026-0341]: https://rustsec.org/advisories/RUSTSEC-2026-0341.html
+[RUSTSEC-2026-0342]: https://rustsec.org/advisories/RUSTSEC-2026-0342.html
+[RUSTSEC-2026-0418]: https://rustsec.org/advisories/RUSTSEC-2026-0418.html
+[RUSTSEC-2026-0486]: https://rustsec.org/advisories/RUSTSEC-2026-0486.html
+[RUSTSEC-2026-0523]: https://rustsec.org/advisories/RUSTSEC-2026-0523.html
+[RUSTSEC-2026-0524]: https://rustsec.org/advisories/RUSTSEC-2026-0524.html
+[RUSTSEC-2026-0538]: https://rustsec.org/advisories/RUSTSEC-2026-0538.html
+[RUSTSEC-2026-0544]: https://rustsec.org/advisories/RUSTSEC-2026-0544.html
+[RUSTSEC-2026-0592]: https://rustsec.org/advisories/RUSTSEC-2026-0592.html
+[RUSTSEC-2026-0649]: https://rustsec.org/advisories/RUSTSEC-2026-0649.html
+[RUSTSEC-2026-0650]: https://rustsec.org/advisories/RUSTSEC-2026-0650.html
+[RUSTSEC-2026-0659]: https://rustsec.org/advisories/RUSTSEC-2026-0659.html
+[upstream SSE2 fix]: https://github.com/RustCrypto/stream-ciphers/pull/580
+[macro validation bugs]: https://github.com/taiki-e/pin-project-lite/blob/main/CHANGELOG.md#0219---2026-12-02
+[incorrect minimum Rust version metadata]: https://github.com/serde-rs/serde/issues/3088
+
 ## [0.1.4] - 2026-10-23
 
 ### Added
