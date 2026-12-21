@@ -26,10 +26,15 @@
 
   "packageRules": [
     {
-      "description": "Group Windows crate updates",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["clap", "clap_*", "clap-*"],
+      "groupName": "clap crates",
+      "separateMajorMinor": false
+    },
+    {
       "matchManagers": ["cargo"],
       "matchPackageNames": ["windows", "windows-*"],
-      "groupName": "windows-rs"
+      "groupName": "windows crates"
     },
     {
       "description": "Disable mise lock file maintenance",
