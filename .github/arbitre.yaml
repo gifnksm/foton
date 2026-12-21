@@ -1,6 +1,6 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/jactionlint/main/schema/jactionlint-config.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jdx/arbitre/main/schema/arbitre-config.json
 ignores:
-  # Workaround for https://github.com/jdx/jactionlint/issues/296.
+  # Workaround for https://github.com/jdx/arbitre/issues/296.
   # Grouping with superfluous-actions avoids unused-ignore when the pin matches v1.
   # Once the issue is resolved and its fix is adopted, separate superfluous-actions
   # from the moving-tag exceptions; keep stale-action-refs and ref-version-mismatch
