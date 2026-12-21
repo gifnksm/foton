@@ -64,7 +64,7 @@ machete *args:
 
 # Check workflow files.
 actionlint *args:
-    jactionlint {{ args }}
+    arbitre {{ args }}
 
 # Check spelling of entire workspace.
 typos *args:
