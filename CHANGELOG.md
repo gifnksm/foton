@@ -10,6 +10,22 @@ and this project adheres to
 
 ## [Unreleased] - ReleaseDate
 
+### Changed
+
+* Update the Git registry backend to `git2` 0.22.0 with bundled [libgit2 2.0.0].
+
+### Security
+
+* Cloning or updating a malicious Git registry with foton v0.1.5 could exhaust
+  memory or write files outside the registry's working tree. These issues were
+  fixed in [libgit2 1.9.8], whose fixes are included in this release.
+* The `git2` update clears the audit finding for [RUSTSEC-2026-0706]. foton did
+  not call the affected binary diff API, `DiffBinaryFile::data()`.
+
+[libgit2 1.9.8]: https://github.com/libgit2/libgit2/releases/tag/v1.9.8
+[libgit2 2.0.0]: https://github.com/libgit2/libgit2/releases/tag/v2.0.0
+[RUSTSEC-2026-0706]: https://rustsec.org/advisories/RUSTSEC-2026-0706.html
+
 ## [0.1.5] - 2026-12-12
 
 ### Security
