@@ -89,7 +89,7 @@ windows = {
 }
 windows-registry = "0.101.0"
 windows-result = "0.101.0"
-zip = "9.10.0"
+zip = "9.10.1"
 
 [dev-dependencies]
 indoc = "2.0.9"
