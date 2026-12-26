@@ -2,6 +2,7 @@ use std::{
     borrow::Cow,
     ffi::{OsStr, OsString},
     path::{self, Path, PathBuf},
+    str::FromStr,
 };
 
 use snafu::Snafu;
@@ -77,6 +78,14 @@ impl From<&AbsolutePath> for PathBuf {
 impl From<AbsolutePath> for PathBuf {
     fn from(path: AbsolutePath) -> Self {
         path.0
+    }
+}
+
+impl FromStr for AbsolutePath {
+    type Err = AbsolutePathError;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        AbsolutePath::try_new(s)
     }
 }
 
