@@ -329,7 +329,7 @@ jobs:
           persist_github_token: true
       - run: just ci-coverage
         shell: bash
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: target/codecov.json
@@ -411,7 +411,7 @@ jobs:
         env:
           SCENARIO: ${{ matrix.scenario }}
         shell: bash
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: target/codecov.json
