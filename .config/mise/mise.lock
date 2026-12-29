@@ -358,26 +358,26 @@ url = "https://github.com/mvdan/sh/releases/download/v3.15.0/shfmt_v3.15.0_windo
 url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761857"
 
 [[tools.tombi]]
-version = "1.12.6"
+version = "1.12.7"
 backend = "aqua:tombi-toml/tombi"
-specifiers = ["1.12.6"]
+specifiers = ["1.12.7"]
 
 [tools.tombi."platforms.linux-x64"]
-checksum = "sha256:5448404fc0e09107037bd8ad5e2e25a5ffdccd0a4f1c1480b48d6b4d16bc3c9c"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937644357"
+checksum = "sha256:5290a3849fdc877c1fc403ed424f2b065d3ff43fa34a40fa7d6df5432114c72d"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/944968558"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.windows-arm64"]
-checksum = "sha256:ac1813a0fbc17ea78fe253bb7a2f84fd552c6f37b554d78dcd4ff765d5432650"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-aarch64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643486"
+checksum = "sha256:1e98775cbf2ed19eaa1a9a7800cb3f21df916e550b481ca010a6ac57c6558b03"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-aarch64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/944968477"
 provenance = "github-attestations"
 
 [tools.tombi."platforms.windows-x64"]
-checksum = "sha256:5da8117fdadc6ae0968a38daba3bb4aa26b10bee84285cbbb9f5ff85bf6d9703"
-url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.6/tombi-cli-1.12.6-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/937643591"
+checksum = "sha256:ffad50e16fd3e8fd69c128647e0c8de8964bdeed40a32d41ad5d84c7b5595652"
+url = "https://github.com/tombi-toml/tombi/releases/download/v1.12.7/tombi-cli-1.12.7-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/tombi-toml/tombi/releases/assets/944968553"
 provenance = "github-attestations"
 
 [[tools.typos]]
